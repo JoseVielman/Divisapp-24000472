@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DivisApp 24000472</title>
+    <!-- Tailwind CSS para el diseño estilo móvil -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Librerías de React para que funcione la lógica -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        /* Importar fuente moderna */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background-color: #e5e7eb; 
+            margin: 0;
+        }
+        
+        /* Truco para quitar las flechas del input de números */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const App = () => {
+            // Variables de estado
+            const [quetzales, setQuetzales] = useState("");
+            const [dolares, setDolares] = useState("0.00");
+            
+            // Constantes requeridas por la tarea
+            const TASA_CAMBIO = 8;
+            const CARNET = "24000472"; 
+
+            // Función que hace la conversión al escribir
+            const calcularConversion = (valor) => {
+                setQuetzales(valor);
+                const numero = parseFloat(valor);
+                
+                if (!isNaN(numero) && numero > 0) {
+                    // Fórmula: Quetzales / 8
+                    const resultado = numero / TASA_CAMBIO;
+                    setDolares(resultado.toFixed(2));
+                } else {
+                    setDolares("0.00");
+                }
+            };
+
+            return (
+                <div className="min-h-screen flex justify-center items-center py-4">
+                    
+                    {/* Contenedor principal que simula el teléfono */}
+                    <div className="w-full max-w-sm bg-white h-[800px] max-h-screen shadow-2xl rounded-xl overflow-hidden flex flex-col relative border border-gray-300">
+                        
+                        {/* Header (Barra superior azul) */}
+                        <div className="bg-blue-600 p-4 shadow-md text-center">
+                            <h1 className="text-white font-bold text-lg tracking-wide">
+                                DivisApp {CARNET}
+                            </h1>
+                        </div>
+
+                        {/* Contenido (Cuerpo de la app) */}
+                        <div className="flex-1 p-6 bg-gray-50 overflow-y-auto">
+                            
+                            {/* Tarjeta de Entrada */}
+                            <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200 mb-6">
+                                <label className="text-gray-500 text-xs font-bold uppercase mb-2 block">
+                                    Monto en Quetzales (GTQ)
+                                </label>
+                                <div className="flex items-center border-b-2 border-blue-500 py-2">
+                                    <span className="text-2xl mr-2">Q</span>
+                                    <input 
+                                        type="number" 
+                                        value={quetzales}
+                                        onChange={(e) => calcularConversion(e.target.value)}
+                                        className="appearance-none bg-transparent border-none w-full text-gray-700 mr-3 py-1 px-2 leading-tight focus:outline-none text-3xl font-light placeholder-gray-300"
+                                        placeholder="0.00"
+                                    />
+                                </div>
+                                <p className="text-xs text-gray-400 mt-2 text-right">
+                                    Tasa: 8 x 1
+                                </p>
+                            </div>
+
+                            {/* Icono de flecha hacia abajo */}
+                            <div className="flex justify-center -mt-3 mb-3">
+                                <div className="bg-blue-100 text-blue-600 rounded-full p-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            {/* Tarjeta de Resultado */}
+                            <div className="bg-green-600 text-white p-6 rounded-xl shadow-lg text-center transform transition hover:scale-105 duration-300">
+                                <p className="text-green-100 text-sm font-medium uppercase mb-1">
+                                    Equivalente en Dólares
+                                </p>
+                                <h2 className="text-5xl font-bold my-2">
+                                    ${dolares}
+                                </h2>
+                                <span className="bg-green-700 px-3 py-1 rounded-full text-xs font-bold tracking-wider">
+                                    USD
+                                </span>
+                            </div>
+
+                            <div className="mt-8 text-center">
+                                <p className="text-gray-400 text-xs">
+                                    Estudiante: {CARNET}
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
